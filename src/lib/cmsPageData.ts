@@ -26,6 +26,7 @@ export type CounsellingHeroType = {
   paragraph?: string;
   cta?: CtaType;
   image?: ImageType;
+  imageMobile?: ImageType;
   logo?: ImageType;
 };
 
@@ -177,6 +178,7 @@ export type CtaBannerType = {
   paragraph?: string;
   cta?: CtaType;
   image?: ImageType;
+  imageMobile?: ImageType;
 };
 
 export type PageContentType = {
@@ -218,6 +220,11 @@ export const COMMON_PAGE_QUERY = `
           heroButtonLabel
           heroButtonUrl
           heroImage {
+            node {
+              ...Img
+            }
+          }
+          heroImageMobile {
             node {
               ...Img
             }
@@ -375,6 +382,11 @@ export const COMMON_PAGE_QUERY = `
               ...Img
             }
           }
+          ctaImageMobile {
+            node {
+              ...Img
+            }
+          }
         }
       }
     }
@@ -515,6 +527,7 @@ export function formatCommonPageData(data: any): CommonPageType {
             paragraph: str(p?.heroParagraph),
             cta: cta(p?.heroButtonLabel, p?.heroButtonUrl),
             image: image(p?.heroImage),
+            imageMobile: image(p?.heroImageMobile),
             logo: image(p?.heroLogo),
           }
         : null,
@@ -623,6 +636,7 @@ export function formatCommonPageData(data: any): CommonPageType {
             paragraph: str(p?.ctaParagraph),
             cta: cta(p?.ctaButtonLabel, p?.ctaButtonUrl),
             image: image(p?.ctaImage),
+            imageMobile: image(p?.ctaImageMobile),
           }
         : null,
     },

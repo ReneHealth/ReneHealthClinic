@@ -19,6 +19,7 @@ const GLOBAL_TAGS: Record<string, string[]> = {
     "page:mental-health",
     "page:kids-and-play-therapy",
   ],
+  post: ["posts"],
   review: ["page:home"],
   faq: ["wp"],
   site: ["site"],

@@ -32,6 +32,9 @@ const PAGE_FIELDS = `
     bannerImage {
       ${IMAGE}
     }
+    bannerImageMobile {
+      ${IMAGE}
+    }
   }
 `;
 const SEO = `

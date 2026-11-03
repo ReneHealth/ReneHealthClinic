@@ -25,6 +25,7 @@ export type HeroSectionType = {
   paragraph?: string;
   cta?: CtaType;
   image?: ImageType;
+  imageMobile?: ImageType;
   logo?: ImageType;
 };
 
@@ -192,6 +193,7 @@ export type CtaBannerType = {
   paragraph?: string;
   cta?: CtaType;
   image?: ImageType;
+  imageMobile?: ImageType;
 };
 
 export type PhysicalSubPageContentType = {
@@ -252,6 +254,11 @@ export const PHYSICAL_SUB_PAGE_QUERY = `
           heroButtonLabel
           heroButtonUrl
           heroImage {
+            node {
+              ...Img
+            }
+          }
+          heroImageMobile {
             node {
               ...Img
             }
@@ -427,6 +434,11 @@ export const PHYSICAL_SUB_PAGE_QUERY = `
               ...Img
             }
           }
+          ctaImageMobile {
+            node {
+              ...Img
+            }
+          }
         }
       }
     }
@@ -541,6 +553,7 @@ export function formatPhysicalSubPageData(data: any): PhysicalSubPageType {
             paragraph: str(p?.heroParagraph),
             cta: cta(p?.heroButtonLabel, p?.heroButtonUrl),
             image: image(p?.heroImage),
+            imageMobile: image(p?.heroImageMobile),
             logo: image(p?.heroLogo),
           }
         : null,
@@ -678,6 +691,7 @@ export function formatPhysicalSubPageData(data: any): PhysicalSubPageType {
             paragraph: str(p?.ctaParagraph),
             cta: cta(p?.ctaButtonLabel, p?.ctaButtonUrl),
             image: image(p?.ctaImage),
+            imageMobile: image(p?.ctaImageMobile),
           }
         : null,
     },

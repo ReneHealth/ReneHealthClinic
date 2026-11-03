@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import BannerImage from "@/components/ui/BannerImage";
 import Button from "@/components/ui/Button";
 import { motion } from "framer-motion";
 import { useIntroDone } from "@/components/providers/IntroProvider";
@@ -23,6 +24,7 @@ export type GlobalInnerHeroDataType = {
   heading?: string;
   paragraph?: string;
   image?: ImageDataType | null;
+  imageMobile?: ImageDataType | null;
   cta?: CtaLinkType | null;
 };
 export type GlobalInnerHeroPropsType = {
@@ -42,6 +44,9 @@ export default function GlobalInnerHero({
   const paragraph = typedContent?.paragraph ?? "";
   const imageSrc = typedContent?.image?.src ?? "";
   const imageAlt = typedContent?.image?.alt ?? heading;
+  const imageMobile = typedContent?.imageMobile?.src
+    ? { src: typedContent.imageMobile.src }
+    : null;
   const cta = typedContent?.cta ?? null;
   const enter = (order: number) => ({
     initial: { opacity: 0, y: 24 },
@@ -55,24 +60,23 @@ export default function GlobalInnerHero({
   return (
     <section
       id={content?.anchorId}
-      className={`relative flex h-[100lvh] min-h-[650px] max-h-[800px] items-center justify-center overflow-hidden pt-[150px] md:pt-0 ${className}`}
+      className={`relative flex md:min-h-[800px] md:max-h-[800px] items-center justify-center overflow-hidden pt-[130px] pb-[30px] md:pt-0 ${className}`}
     >
       {imageSrc ? (
         <div className="absolute inset-0">
-          <Image
-            src={imageSrc}
+          <BannerImage
+            image={{ src: imageSrc }}
+            imageMobile={imageMobile}
             alt={imageAlt}
-            fill
             priority
             quality={85}
-            sizes="100vw"
             className="object-cover"
           />
         </div>
       ) : null}
       <div className="absolute inset-0 bg-black opacity-30" />
       <div className="noise-layer absolute inset-0" aria-hidden="true" />
-      <div className="relative z-10 flex flex-col items-center px-5 text-center text-white md:px-6">
+      <div className="relative z-10 flex flex-col items-center px-4 text-center text-white md:px-6">
         {logoSrc ? (
           <motion.div {...enter(0)} className="mb-5">
             <Image

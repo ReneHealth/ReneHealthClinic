@@ -88,6 +88,7 @@ export interface WpHomePage {
         bookButtonLabel: string | null;
         bookButtonUrl: string | null;
         image: WpMediaNode | null;
+        imageMobile: WpMediaNode | null;
       }[]
     | null;
 
@@ -181,6 +182,7 @@ export interface WpMentalHealthPage {
   heroButtonLabel: string | null;
   heroButtonUrl: string | null;
   heroImage: WpMediaNode | null;
+  heroImageMobile: WpMediaNode | null;
   heroLogo: WpMediaNode | null;
 
   introSectionId: string | null;
@@ -243,12 +245,44 @@ export interface WpMentalHealthPage {
   faqParagraph: string | null;
   faqItems: WpFaqNodes | null;
 
+  blogSectionId: string | null;
+  blogLabel: string | null;
+  blogHeading: string | null;
+  blogParagraph: string | null;
+  blogButtonLabel: string | null;
+  blogButtonUrl: string | null;
+  blogPostCount: number | string | null;
+  blogCategories: WpPostCategoryNodes | null;
+
   ctaSectionId: string | null;
   ctaHeading: string | null;
   ctaParagraph: string | null;
   ctaButtonLabel: string | null;
   ctaButtonUrl: string | null;
   ctaImage: WpMediaNode | null;
+  ctaImageMobile: WpMediaNode | null;
+}
+
+export interface WpPostCategoryNodes {
+  nodes:
+    | { databaseId: number | null; name: string | null; slug: string | null }[]
+    | null;
+}
+
+export interface WpPostCard {
+  id: string | null;
+  slug: string | null;
+  title: string | null;
+  featuredImage: {
+    node: { sourceUrl: string | null; altText: string | null } | null;
+  } | null;
+  categories: {
+    nodes: { id: string; name: string | null; slug: string | null }[] | null;
+  } | null;
+}
+
+export interface WpBlogPostsQuery {
+  posts: { nodes: WpPostCard[] | null } | null;
 }
 
 export interface WpContactUsPage {
@@ -259,6 +293,7 @@ export interface WpContactUsPage {
   heroButtonLabel: string | null;
   heroButtonUrl: string | null;
   heroImage: WpMediaNode | null;
+  heroImageMobile: WpMediaNode | null;
   heroLogo: WpMediaNode | null;
 
   infoSectionId: string | null;
@@ -287,6 +322,7 @@ export interface WpContactUsPage {
   ctaButtonLabel: string | null;
   ctaButtonUrl: string | null;
   ctaImage: WpMediaNode | null;
+  ctaImageMobile: WpMediaNode | null;
 }
 
 export interface WpInsurancePage {
@@ -297,6 +333,7 @@ export interface WpInsurancePage {
   heroButtonLabel: string | null;
   heroButtonUrl: string | null;
   heroImage: WpMediaNode | null;
+  heroImageMobile: WpMediaNode | null;
   heroLogo: WpMediaNode | null;
 
   coverageSectionId: string | null;
@@ -369,6 +406,7 @@ export interface WpKidsPlayTherapyPage {
   heroButtonLabel: string | null;
   heroButtonUrl: string | null;
   heroImage: WpMediaNode | null;
+  heroImageMobile: WpMediaNode | null;
   heroLogo: WpMediaNode | null;
 
   noticeSectionId: string | null;
@@ -453,6 +491,7 @@ export interface WpKidsPlayTherapyPage {
   ctaButtonLabel: string | null;
   ctaButtonUrl: string | null;
   ctaImage: WpMediaNode | null;
+  ctaImageMobile: WpMediaNode | null;
 }
 
 export interface WpOurTeamPage {
@@ -461,6 +500,7 @@ export interface WpOurTeamPage {
   heroHeading: string | null;
   heroParagraph: string | null;
   heroImage: WpMediaNode | null;
+  heroImageMobile: WpMediaNode | null;
   heroButtonLabel: string | null;
   heroButtonUrl: string | null;
 
@@ -483,6 +523,7 @@ export interface WpOurTeamPage {
   ctaButtonLabel: string | null;
   ctaButtonUrl: string | null;
   ctaImage: WpMediaNode | null;
+  ctaImageMobile: WpMediaNode | null;
 }
 
 export interface WpSiteQuery {

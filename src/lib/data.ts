@@ -120,6 +120,7 @@ export const home: HomeContent = {
       cta: { label: "Hero Panel 1 Button", href: "/mental-health" },
       bookCta: { label: "Book Appointment", href: "/contact-us" },
       image: img("/images/hero-counselling.png", "Hero Panel 1", 1600, 2000),
+      imageMobile: img("/images/hero-physical.png", "Hero Panel 1", 1600, 2000),
     },
     {
       title: "Hero Panel 2 Heading",
@@ -477,6 +478,12 @@ export const mentalHealth: MentalHealthContent = {
       1440,
       800,
     ),
+    imageMobile: img(
+      "/images/mental-health/intro.webp",
+      "Counselling Hero",
+      710,
+      740,
+    ),
   },
 
   intro: {
@@ -565,6 +572,31 @@ export const mentalHealth: MentalHealthContent = {
     })),
   },
 
+  blog: {
+    label: "Counselling Blog Label",
+    heading: "Counselling Blog Heading",
+    paragraph: p("Counselling Blog Content"),
+    cta: { label: "Counselling Blog Button", href: "/blog" },
+    categories: [],
+    limit: 3,
+    posts: [1, 2, 3].map((n) => ({
+      id: `counselling-post-${n}`,
+      slug: `counselling-post-${n}`,
+      title: `Counselling Blog Post ${n} Heading`,
+      image: {
+        src: "/images/blog-hero.jpg",
+        alt: `Counselling Blog Post ${n}`,
+      },
+      categories: [
+        {
+          id: `counselling-post-category-${n}`,
+          name: "Category",
+          slug: "category",
+        },
+      ],
+    })),
+  },
+
   cta: {
     heading: "Counselling CTA Heading",
     paragraph: p("Counselling CTA Content"),
@@ -574,6 +606,12 @@ export const mentalHealth: MentalHealthContent = {
       "Counselling CTA Background",
       1440,
       600,
+    ),
+    imageMobile: img(
+      "/images/mental-health/benefits.webp",
+      "Counselling CTA Background",
+      710,
+      740,
     ),
   },
 };
@@ -679,6 +717,31 @@ export const physicalHealth: PhysicalHealthContent = {
       id: `physical-health-faq-${n}`,
       question: `Physical Health FAQ Item ${n} Heading`,
       answer: p(`Physical Health FAQ Item ${n} Content`),
+    })),
+  },
+
+  blog: {
+    label: "Physical Health Blog Label",
+    heading: "Physical Health Blog Heading",
+    paragraph: p("Physical Health Blog Content"),
+    cta: { label: "Physical Health Blog Button", href: "/blog" },
+    categories: [],
+    limit: 3,
+    posts: [1, 2, 3].map((n) => ({
+      id: `physical-health-post-${n}`,
+      slug: `physical-health-post-${n}`,
+      title: `Physical Health Blog Post ${n} Heading`,
+      image: {
+        src: "/images/blog-hero.jpg",
+        alt: `Physical Health Blog Post ${n}`,
+      },
+      categories: [
+        {
+          id: `physical-health-post-category-${n}`,
+          name: "Category",
+          slug: "category",
+        },
+      ],
     })),
   },
 

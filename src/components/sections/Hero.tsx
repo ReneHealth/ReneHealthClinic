@@ -1,9 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import BannerImage from "@/components/ui/BannerImage";
 import Button from "@/components/ui/Button";
 import { motion } from "framer-motion";
 import { gsap, useGSAP } from "@/lib/gsap";
@@ -74,7 +74,7 @@ export default function Hero({
     <section
       ref={sectionRef}
       id={id}
-      className="relative flex flex-col h-[100svh] min-h-[640px] md:flex-row"
+      className="relative flex flex-col h-[109svh] md:h-[100svh] min-h-[640px] md:flex-row"
     >
       {panels.map((panel, i) => (
         <div
@@ -83,10 +83,10 @@ export default function Hero({
         >
           <div className="hero-photo absolute inset-0">
             {panel.image ? (
-              <Image
-                src={panel.image.src}
+              <BannerImage
+                image={panel.image}
+                imageMobile={panel.imageMobile}
                 alt={panel.image.alt || panel.title}
-                fill
                 priority
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"

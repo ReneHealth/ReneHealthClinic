@@ -7,6 +7,7 @@ import SupportGrid from "@/components/sections/shared/SupportGrid";
 import WhatToExpect from "@/components/sections/mental-health/WhatToExpect";
 import FeatureCards from "@/components/sections/shared/FeatureCards";
 import CtaImageBanner from "@/components/sections/shared/CtaImageBanner";
+import BlogHighlights from "@/components/sections/shared/BlogHighlights";
 import Team from "@/components/sections/Team";
 import Faq from "@/components/sections/Faq";
 import ScrollScene from "@/components/ui/ScrollScene";
@@ -56,6 +57,11 @@ export default async function MentalHealthPage() {
         {page.faq ? (
           <ScrollScene>
             <Faq content={page.faq} className={"py-10 md:py-15"} />
+          </ScrollScene>
+        ) : null}
+        {page.blog ? (
+          <ScrollScene>
+            <BlogHighlights content={page.blog} />
           </ScrollScene>
         ) : null}
         {page.cta ? <CtaImageBanner content={page.cta} /> : null}

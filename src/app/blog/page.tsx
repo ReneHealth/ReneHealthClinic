@@ -11,6 +11,7 @@ type BlogBannerType = {
   bannerButtonLabel?: string | null;
   bannerButtonUrl?: string | null;
   bannerImage?: ImageType | null;
+  bannerImageMobile?: ImageType | null;
 };
 type CategoryType = {
   id?: string | null;
@@ -82,6 +83,7 @@ export default async function BlogPage({ searchParams }: BlogPagePropsType) {
   const blogPosts = posts.slice(1, 10);
   const banner = page?.page?.blogPage;
   const bannerImage = banner?.bannerImage?.node;
+  const bannerImageMobile = banner?.bannerImageMobile?.node;
   return (
     <>
       <BlogHero
@@ -95,6 +97,12 @@ export default async function BlogPage({ searchParams }: BlogPagePropsType) {
             src: bannerImage?.sourceUrl ?? '/images/blog-hero.jpg',
             alt: bannerImage?.altText ?? 'Blog'
           },
+          imageMobile: bannerImageMobile?.sourceUrl
+            ? {
+                src: bannerImageMobile.sourceUrl,
+                alt: bannerImageMobile.altText ?? 'Blog'
+              }
+            : null,
           cta: {
             label: banner?.bannerButtonLabel ?? 'View All Articles',
             href: banner?.bannerButtonUrl ?? '#post',

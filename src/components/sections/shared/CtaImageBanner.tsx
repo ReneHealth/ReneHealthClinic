@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { gsap, useGSAP } from "@/lib/gsap";
+import BannerImage from "@/components/ui/BannerImage";
 import Button from "@/components/ui/Button";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -24,6 +24,7 @@ export type CtaBannerDataType = {
   heading?: string;
   paragraph?: string;
   image?: ImageDataType | null;
+  imageMobile?: ImageDataType | null;
   cta?: CtaDataType | null;
 };
 
@@ -45,6 +46,9 @@ export default function CtaImageBanner({
   const paragraph = typedContent?.paragraph ?? "";
   const imageSrc = typedContent?.image?.src ?? "";
   const imageAlt = typedContent?.image?.alt ?? "";
+  const imageMobile = typedContent?.imageMobile?.src
+    ? { src: typedContent.imageMobile.src }
+    : null;
   const cta = typedContent?.cta ?? null;
 
   useGSAP(
@@ -76,12 +80,11 @@ export default function CtaImageBanner({
     >
       {imageSrc ? (
         <div ref={imageRef} className="absolute inset-0 scale-[1.15]">
-          <Image
-            src={imageSrc}
+          <BannerImage
+            image={{ src: imageSrc }}
+            imageMobile={imageMobile}
             alt={imageAlt}
-            fill
             quality={90}
-            sizes="100vw"
             className="object-cover"
           />
         </div>

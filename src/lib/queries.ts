@@ -184,6 +184,11 @@ export const HOME_QUERY = `
                 ...Img
               }
             }
+            imageMobile {
+              node {
+                ...Img
+              }
+            }
           }
 
           aboutSectionId
@@ -332,6 +337,11 @@ export const CONTACT_US_QUERY = `
               ...Img
             }
           }
+          heroImageMobile {
+            node {
+              ...Img
+            }
+          }
           heroLogo {
             node {
               ...Img
@@ -382,6 +392,11 @@ export const CONTACT_US_QUERY = `
               ...Img
             }
           }
+          ctaImageMobile {
+            node {
+              ...Img
+            }
+          }
         }
       }
     }
@@ -408,6 +423,11 @@ export const INSURANCE_QUERY = `
           heroButtonLabel
           heroButtonUrl
           heroImage {
+            node {
+              ...Img
+            }
+          }
+          heroImageMobile {
             node {
               ...Img
             }
@@ -532,6 +552,11 @@ export const KIDS_PLAY_THERAPY_QUERY = `
           heroButtonLabel
           heroButtonUrl
           heroImage {
+            node {
+              ...Img
+            }
+          }
+          heroImageMobile {
             node {
               ...Img
             }
@@ -683,6 +708,11 @@ export const KIDS_PLAY_THERAPY_QUERY = `
               ...Img
             }
           }
+          ctaImageMobile {
+            node {
+              ...Img
+            }
+          }
         }
       }
     }
@@ -709,6 +739,11 @@ export const OUR_TEAM_QUERY = `
           heroHeading
           heroParagraph
           heroImage {
+            node {
+              ...Img
+            }
+          }
+          heroImageMobile {
             node {
               ...Img
             }
@@ -757,6 +792,11 @@ export const OUR_TEAM_QUERY = `
               ...Img
             }
           }
+          ctaImageMobile {
+            node {
+              ...Img
+            }
+          }
         }
       }
     }
@@ -784,6 +824,11 @@ export const MENTAL_HEALTH_QUERY = `
           heroButtonLabel
           heroButtonUrl
           heroImage {
+            node {
+              ...Img
+            }
+          }
+          heroImageMobile {
             node {
               ...Img
             }
@@ -887,12 +932,35 @@ export const MENTAL_HEALTH_QUERY = `
             }
           }
 
+          blogSectionId
+          blogLabel
+          blogHeading
+          blogParagraph
+          blogButtonLabel
+          blogButtonUrl
+          blogPostCount
+          # Empty means "latest from every category".
+          blogCategories(first: 100) {
+            nodes {
+              ... on Category {
+                databaseId
+                name
+                slug
+              }
+            }
+          }
+
           ctaSectionId
           ctaHeading
           ctaParagraph
           ctaButtonLabel
           ctaButtonUrl
           ctaImage {
+            node {
+              ...Img
+            }
+          }
+          ctaImageMobile {
             node {
               ...Img
             }
@@ -928,6 +996,11 @@ export const PHYSICAL_HEALTH_QUERY = `
               ...Img
             }
           }
+          heroImageMobile {
+            node {
+              ...Img
+            }
+          }
           heroLogo {
             node {
               ...Img
@@ -1027,6 +1100,24 @@ export const PHYSICAL_HEALTH_QUERY = `
             }
           }
 
+          blogSectionId
+          blogLabel
+          blogHeading
+          blogParagraph
+          blogButtonLabel
+          blogButtonUrl
+          blogPostCount
+          # Empty means "latest from every category".
+          blogCategories(first: 100) {
+            nodes {
+              ... on Category {
+                databaseId
+                name
+                slug
+              }
+            }
+          }
+
           ctaSectionId
           ctaHeading
           ctaParagraph
@@ -1036,6 +1127,43 @@ export const PHYSICAL_HEALTH_QUERY = `
             node {
               ...Img
             }
+          }
+          ctaImageMobile {
+            node {
+              ...Img
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+export const BLOG_POSTS_QUERY = `
+  query BlogPostsByCategory($categories: [ID], $first: Int = 3) {
+    posts(
+      first: $first
+      where: {
+        status: PUBLISH
+        categoryIn: $categories
+        orderby: { field: DATE, order: DESC }
+      }
+    ) {
+      nodes {
+        id
+        slug
+        title
+        featuredImage {
+          node {
+            sourceUrl
+            altText
+          }
+        }
+        categories {
+          nodes {
+            id
+            name
+            slug
           }
         }
       }

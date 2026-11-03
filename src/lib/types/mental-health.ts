@@ -8,6 +8,7 @@ export interface CounsellingHero {
   paragraph: Html;
   cta: CtaLink | null;
   image: MediaImage | null;
+  imageMobile?: MediaImage | null;
 }
 
 export interface CounsellingIntro {
@@ -63,12 +64,32 @@ export interface BenefitsSection {
   footnote: Html;
 }
 
+export interface BlogPostCard {
+  id: string;
+  slug: string;
+  title: string;
+  image: { src: string; alt: string } | null;
+  categories: { id: string; name: string; slug: string }[];
+}
+
+export interface BlogSection {
+  anchorId?: string;
+  label: string;
+  heading: string;
+  paragraph: Html;
+  cta: CtaLink | null;
+  categories: number[];
+  limit: number;
+  posts: BlogPostCard[];
+}
+
 export interface CtaBanner {
   anchorId?: string;
   heading: string;
   paragraph: Html;
   cta: CtaLink | null;
   image: MediaImage | null;
+  imageMobile?: MediaImage | null;
 }
 
 export interface MentalHealthContent {
@@ -79,6 +100,7 @@ export interface MentalHealthContent {
   team: TeamSection | null;
   benefits: BenefitsSection | null;
   faq: FaqSection | null;
+  blog: BlogSection | null;
   cta: CtaBanner | null;
 }
 

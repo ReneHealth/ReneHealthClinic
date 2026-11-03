@@ -18,6 +18,7 @@ export type HeroSectionType = {
   paragraph?: string;
   cta?: CtaType;
   image?: ImageType;
+  imageMobile?: ImageType;
   logo?: ImageType;
 };
 
@@ -132,6 +133,11 @@ export const INSURANCE_SUB_PAGE_QUERY = `
               ...Img
             }
           }
+          heroImageMobile {
+            node {
+              ...Img
+            }
+          }
           heroLogo {
             node {
               ...Img
@@ -235,6 +241,11 @@ export const INSURANCE_SUB_PAGE_QUERY = `
               ...Img
             }
           }
+          ctaImageMobile {
+            node {
+              ...Img
+            }
+          }
         }
       }
     }
@@ -278,6 +289,7 @@ export function formatInsuranceSubPageData(data: any): InsuranceSubPageType {
             paragraph: str(p?.heroParagraph),
             cta: cta(p?.heroButtonLabel, p?.heroButtonUrl),
             image: image(p?.heroImage),
+            imageMobile: image(p?.heroImageMobile),
             logo: image(p?.heroLogo),
           }
         : null,
@@ -371,6 +383,7 @@ export function formatInsuranceSubPageData(data: any): InsuranceSubPageType {
             paragraph: str(p?.ctaParagraph),
             cta: cta(p?.ctaButtonLabel, p?.ctaButtonUrl),
             image: image(p?.ctaImage),
+            imageMobile: image(p?.ctaImageMobile),
           }
         : null,
     },

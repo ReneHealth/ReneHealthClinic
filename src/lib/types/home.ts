@@ -12,6 +12,7 @@ export interface HeroPanel {
   cta: CtaLink | null;
   bookCta: CtaLink | null;
   image: MediaImage | null;
+  imageMobile?: MediaImage | null;
 }
 
 export interface AboutCard {

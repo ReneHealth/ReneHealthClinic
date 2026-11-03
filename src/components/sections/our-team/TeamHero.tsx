@@ -1,9 +1,9 @@
 "use client";
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import type { TeamHeroType as Content } from "@/lib/teamContent";
 import { useIntroDone } from "@/components/providers/IntroProvider";
+import BannerImage from "@/components/ui/BannerImage";
 import RichText from "@/components/ui/RichText";
 import SplitReveal from "@/components/ui/SplitReveal";
 export default function TeamHero({ content }: { content: Content }) {
@@ -20,24 +20,23 @@ export default function TeamHero({ content }: { content: Content }) {
   return (
     <section
       id={content.anchorId}
-      className="relative flex h-[100lvh] min-h-[650px] max-h-[800px] items-center justify-center overflow-hidden"
+      className="relative flex md:min-h-[800px] md:max-h-[800px] items-center justify-center overflow-hidden pt-[130px] pb-[30px] md:pt-0"
     >
       {content.image ? (
         <div className="absolute inset-0">
-          <Image
-            src={content.image.src}
+          <BannerImage
+            image={content.image}
+            imageMobile={content.imageMobile}
             alt={content.image.alt || content.heading}
-            fill
             priority
             quality={85}
-            sizes="100vw"
             className="object-cover object-top"
           />
         </div>
       ) : null}
       <div className="absolute inset-0 bg-black opacity-30" />
       <div className="noise-layer absolute inset-0" aria-hidden="true" />
-      <div className="relative z-10 flex flex-col items-center px-5 text-center text-white md:px-6">
+      <div className="relative z-10 flex flex-col items-center px-4 text-center text-white md:px-6">
         <motion.p
           {...enter(0)}
           className="section-label rounded-full bg-white/15 px-4 py-1.5 text-white/90 backdrop-blur-[2px]"

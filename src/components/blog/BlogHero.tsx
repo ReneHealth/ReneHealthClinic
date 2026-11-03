@@ -1,8 +1,8 @@
 "use client";
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useIntroDone } from "@/components/providers/IntroProvider";
+import BannerImage from "@/components/ui/BannerImage";
 import RichText from "@/components/ui/RichText";
 import SplitReveal from "@/components/ui/SplitReveal";
 type ImageType = {
@@ -19,6 +19,7 @@ type ContentType = {
   heading: string;
   paragraph: string;
   image?: ImageType | null;
+  imageMobile?: ImageType | null;
   cta?: LinkType;
 };
 export default function BlogHero({ content }: { content: ContentType }) {
@@ -33,18 +34,15 @@ export default function BlogHero({ content }: { content: ContentType }) {
     },
   });
   return (
-    <section
-      className="relative flex h-[100lvh] min-h-[650px] max-h-[800px] items-center justify-center overflow-hidden"
-    >
+    <section className="relative flex md:min-h-[800px] md:max-h-[800px] items-center justify-center overflow-hidden pt-[130px] pb-[30px] md:pt-0">
       {content.image ? (
         <div className="absolute inset-0">
-          <Image
-            src={content.image.src}
+          <BannerImage
+            image={content.image}
+            imageMobile={content.imageMobile}
             alt={content.image.alt || content.heading}
-            fill
             priority
             quality={85}
-            sizes="100vw"
             className="object-cover"
           />
         </div>

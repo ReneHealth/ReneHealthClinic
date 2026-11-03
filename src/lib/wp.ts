@@ -3,6 +3,7 @@ import { cache } from "react";
 import * as format from "./format";
 import { wpQuery } from "./graphql";
 import {
+  BLOG_POSTS_QUERY,
   CONTACT_US_QUERY,
   HOME_QUERY,
   INSURANCE_QUERY,
@@ -42,8 +43,10 @@ import type {
   WpMentalHealthQuery,
   WpMenuItem,
   WpMenuItems,
+  WpBlogPostsQuery,
   WpOurTeamQuery,
   WpPhysicalHealthQuery,
+  WpPostCard,
   WpSettings,
   WpSiteQuery,
   WpTeamCategoryNodes,
@@ -73,6 +76,8 @@ import type {
 } from "./types/insurance";
 import type { KidsPlayTherapyContent } from "./types/kids-play-therapy";
 import type {
+  BlogPostCard,
+  BlogSection,
   CtaBanner,
   MentalHealthContent,
   PhysicalHealthContent,
@@ -355,6 +360,7 @@ export function toHome(data: WpHomeQuery): HomeContent {
       cta: cta(panel.buttonLabel, panel.buttonUrl),
       bookCta: cta(panel.bookButtonLabel, panel.bookButtonUrl),
       image: image(panel.image),
+      imageMobile: image(panel.imageMobile),
     })),
 
     about:
@@ -501,6 +507,60 @@ export function toHome(data: WpHomeQuery): HomeContent {
   };
 }
 
+const postLimit = (value: number | string | null | undefined): number => {
+  const n = Math.trunc(Number(value));
+  return n > 0 ? Math.min(n, 12) : 3;
+};
+
+const postCards = (nodes: WpPostCard[] | null | undefined): BlogPostCard[] =>
+  (nodes ?? [])
+    .filter((node) => !!node.slug)
+    .map((node) => ({
+      id: str(node.id, str(node.slug)),
+      slug: str(node.slug),
+      title: str(node.title),
+      image: node.featuredImage?.node?.sourceUrl
+        ? {
+            src: node.featuredImage.node.sourceUrl,
+            alt: str(node.featuredImage.node.altText, str(node.title)),
+          }
+        : null,
+      categories: (node.categories?.nodes ?? [])
+        .filter((term) => !!term.slug)
+        .map((term) => ({
+          id: term.id,
+          name: str(term.name),
+          slug: str(term.slug),
+        })),
+    }));
+
+/**
+ * The picked categories live in the page payload, so the posts they select
+ * cannot come back in the same round trip.
+ */
+async function withPosts(
+  section: BlogSection | null,
+): Promise<BlogSection | null> {
+  if (!section || !USE_WP) return section;
+
+  try {
+    const data = await wpQuery<WpBlogPostsQuery>(
+      BLOG_POSTS_QUERY,
+      {
+        categories: section.categories.length ? section.categories : null,
+        first: section.limit,
+      },
+      { tags: ["posts"] },
+    );
+    return { ...section, posts: postCards(data.posts?.nodes) };
+  } catch (error) {
+    if (process.env.NODE_ENV === "production") throw error;
+
+    console.warn(`[wp] ${(error as Error).message} — blog section left empty.`);
+    return section;
+  }
+}
+
 function toCounsellingHub(
   p: WpMentalHealthPage | null | undefined,
   allMembers: TeamMember[],
@@ -520,6 +580,7 @@ function toCounsellingHub(
             paragraph: str(p?.heroParagraph),
             cta: cta(p?.heroButtonLabel, p?.heroButtonUrl),
             image: image(p?.heroImage),
+            imageMobile: image(p?.heroImageMobile),
             logo: image(p?.heroLogo) ?? null,
           }
         : null,
@@ -618,6 +679,21 @@ function toCounsellingHub(
           }
         : null,
 
+    blog: filled(p?.blogLabel, p?.blogHeading, p?.blogParagraph)
+      ? {
+          anchorId: sectionId(p?.blogSectionId),
+          label: str(p?.blogLabel),
+          heading: str(p?.blogHeading),
+          paragraph: str(p?.blogParagraph),
+          cta: cta(p?.blogButtonLabel, p?.blogButtonUrl),
+          categories: (p?.blogCategories?.nodes ?? [])
+            .map((term) => term.databaseId)
+            .filter((id): id is number => typeof id === "number"),
+          limit: postLimit(p?.blogPostCount),
+          posts: [],
+        }
+      : null,
+
     cta:
       filled(p?.ctaHeading, p?.ctaParagraph) || Boolean(image(p?.ctaImage))
         ? {
@@ -626,6 +702,7 @@ function toCounsellingHub(
             paragraph: str(p?.ctaParagraph),
             cta: cta(p?.ctaButtonLabel, p?.ctaButtonUrl),
             image: image(p?.ctaImage),
+            imageMobile: image(p?.ctaImageMobile),
           }
         : null,
   };
@@ -664,6 +741,7 @@ export function toContactUs(data: WpContactUsQuery): ContactUsContent {
             paragraph: str(p?.heroParagraph),
             cta: cta(p?.heroButtonLabel, p?.heroButtonUrl),
             image: image(p?.heroImage),
+            imageMobile: image(p?.heroImageMobile),
             logo: image(p?.heroLogo) ?? null,
           }
         : null,
@@ -715,6 +793,7 @@ export function toContactUs(data: WpContactUsQuery): ContactUsContent {
             paragraph: str(p?.ctaParagraph),
             cta: cta(p?.ctaButtonLabel, p?.ctaButtonUrl),
             image: image(p?.ctaImage),
+            imageMobile: image(p?.ctaImageMobile),
           }
         : null,
   };
@@ -779,6 +858,7 @@ export function toInsurance(data: WpInsuranceQuery): InsuranceContent {
             paragraph: str(p?.heroParagraph),
             cta: cta(p?.heroButtonLabel, p?.heroButtonUrl),
             image: image(p?.heroImage),
+            imageMobile: image(p?.heroImageMobile),
             logo: image(p?.heroLogo) ?? null,
           }
         : null,
@@ -899,6 +979,7 @@ export function toKidsPlayTherapy(
             paragraph: str(p?.heroParagraph),
             cta: cta(p?.heroButtonLabel, p?.heroButtonUrl),
             image: image(p?.heroImage),
+            imageMobile: image(p?.heroImageMobile),
             logo: image(p?.heroLogo) ?? null,
           }
         : null,
@@ -1042,6 +1123,7 @@ export function toKidsPlayTherapy(
             paragraph: str(p?.ctaParagraph),
             cta: cta(p?.ctaButtonLabel, p?.ctaButtonUrl),
             image: image(p?.ctaImage),
+            imageMobile: image(p?.ctaImageMobile),
           }
         : null,
   };
@@ -1121,6 +1203,7 @@ export function toOurTeam(data: WpOurTeamQuery): OurTeamContent {
             heading: str(p?.heroHeading),
             paragraph: str(p?.heroParagraph),
             image: image(p?.heroImage) ?? { src: "", alt: "" },
+            imageMobile: image(p?.heroImageMobile),
             cta: p?.heroButtonUrl
               ? {
                   label: str(p?.heroButtonLabel),
@@ -1165,6 +1248,7 @@ export function toOurTeam(data: WpOurTeamQuery): OurTeamContent {
             paragraph: str(p?.ctaParagraph),
             cta: cta(p?.ctaButtonLabel, p?.ctaButtonUrl),
             image: image(p?.ctaImage),
+            imageMobile: image(p?.ctaImageMobile),
           }
         : null,
   };
@@ -1188,6 +1272,15 @@ export interface MentalHealthPageContent extends PageEnvelope {
 }
 export interface PhysicalHealthPageContent extends PageEnvelope {
   page: PhysicalHealthContent;
+}
+
+async function withBlogPosts<T extends MentalHealthPageContent>(
+  content: T,
+): Promise<T> {
+  return {
+    ...content,
+    page: { ...content.page, blog: await withPosts(content.page.blog) },
+  };
 }
 
 export interface ContactUsPageContent extends PageEnvelope {
@@ -1380,41 +1473,46 @@ export const getOurTeamContent = (): Promise<OurTeamPageContent> =>
     ["page:our-team", "team"],
   );
 
-export const getMentalHealthContent = (): Promise<MentalHealthPageContent> =>
-  fromWordPress<WpMentalHealthQuery, MentalHealthPageContent>(
-    MENTAL_HEALTH_QUERY,
-    (data) => ({
-      page: toMentalHealth(data),
-      settings: toSettings(data),
-      menus: toMenus(data),
-      seo: data.page?.seo ?? null,
-    }),
-    () => ({
-      page: local.mentalHealth,
-      settings: local.settings,
-      menus: local.menus,
-      seo: null,
-    }),
-    ["page:mental-health", "team"],
-  );
+export const getMentalHealthContent =
+  async (): Promise<MentalHealthPageContent> =>
+    withBlogPosts(
+      await fromWordPress<WpMentalHealthQuery, MentalHealthPageContent>(
+        MENTAL_HEALTH_QUERY,
+        (data) => ({
+          page: toMentalHealth(data),
+          settings: toSettings(data),
+          menus: toMenus(data),
+          seo: data.page?.seo ?? null,
+        }),
+        () => ({
+          page: local.mentalHealth,
+          settings: local.settings,
+          menus: local.menus,
+          seo: null,
+        }),
+        ["page:mental-health", "team"],
+      ),
+    );
 
 export const getPhysicalHealthContent =
-  (): Promise<PhysicalHealthPageContent> =>
-    fromWordPress<WpPhysicalHealthQuery, PhysicalHealthPageContent>(
-      PHYSICAL_HEALTH_QUERY,
-      (data) => ({
-        page: toPhysicalHealth(data),
-        settings: toSettings(data),
-        menus: toMenus(data),
-        seo: data.page?.seo ?? null,
-      }),
-      () => ({
-        page: local.physicalHealth,
-        settings: local.settings,
-        menus: local.menus,
-        seo: null,
-      }),
-      ["page:physical-health", "team"],
+  async (): Promise<PhysicalHealthPageContent> =>
+    withBlogPosts(
+      await fromWordPress<WpPhysicalHealthQuery, PhysicalHealthPageContent>(
+        PHYSICAL_HEALTH_QUERY,
+        (data) => ({
+          page: toPhysicalHealth(data),
+          settings: toSettings(data),
+          menus: toMenus(data),
+          seo: data.page?.seo ?? null,
+        }),
+        () => ({
+          page: local.physicalHealth,
+          settings: local.settings,
+          menus: local.menus,
+          seo: null,
+        }),
+        ["page:physical-health", "team"],
+      ),
     );
 
 // Cached: the root layout resolves site chrome twice per render (once in

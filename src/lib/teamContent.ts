@@ -49,6 +49,10 @@ export type TeamHeroType = {
     src: string;
     alt: string;
   };
+  imageMobile?: {
+    src: string;
+    alt: string;
+  } | null;
   cta?: {
     label: string;
     href: string;

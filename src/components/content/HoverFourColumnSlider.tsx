@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -78,7 +78,7 @@ export default function HoverFourColumnSlider({
         </div>
 
         <Reveal delay={0.15} className="mt-10 md:mt-14">
-          <div className="flex h-[640px] flex-col gap-2 md:h-[520px] md:flex-row">
+          <div className="flex flex-col gap-2 md:h-[520px] md:flex-row">
             {steps.map((step, i) => {
               const isOpen = active === i;
               const panelId = `${baseId}-step-${i}`;
@@ -94,8 +94,8 @@ export default function HoverFourColumnSlider({
                   onClick={() => setActive(i)}
                   onFocus={() => setActive(i)}
                   onPointerEnter={() => canHover() && setActive(i)}
-                  style={{ flexGrow: isOpen ? OPEN_GROW : 1 }}
-                  className="group relative flex basis-0 cursor-pointer overflow-hidden rounded-[15px] text-left transition-[flex-grow] duration-1000 [transition-timing-function:var(--ease-out-expo)]"
+                  style={{ "--grow": isOpen ? OPEN_GROW : 1 } as CSSProperties}
+                  className="group relative flex min-h-[120px] cursor-pointer overflow-hidden rounded-[15px] text-left transition-[flex-grow] duration-1000 [transition-timing-function:var(--ease-out-expo)] md:min-h-0 md:basis-0 md:[flex-grow:var(--grow)]"
                 >
                   {imageSrc ? (
                     <Image
