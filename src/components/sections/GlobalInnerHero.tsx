@@ -74,7 +74,7 @@ export default function GlobalInnerHero({
           />
         </div>
       ) : null}
-      <div className="absolute inset-0 bg-black opacity-30" />
+      <div className="absolute inset-0 bg-black/60 md:bg-black/30" />
       <div className="noise-layer absolute inset-0" aria-hidden="true" />
       <div className="relative z-10 flex flex-col items-center px-4 text-center text-white md:px-6">
         {logoSrc ? (
