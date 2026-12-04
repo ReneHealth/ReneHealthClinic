@@ -80,7 +80,14 @@ export default function HoverFourColumnSlider({
         </div>
 
         <Reveal delay={0.15} className="mt-10 md:mt-14">
-          <div className="flex flex-col gap-2 md:h-[520px] md:flex-row">
+          <div
+            style={
+              {
+                "--open-w": `calc((100cqw - ${(total - 1) * 8}px) * ${OPEN_GROW / (OPEN_GROW + total - 1)} - 48px)`,
+              } as CSSProperties
+            }
+            className="flex flex-col gap-2 md:h-[520px] md:flex-row md:[container-type:inline-size]"
+          >
             {steps.map((step, i) => {
               const isOpen = active === i;
               const panelId = `${baseId}-step-${i}`;
@@ -171,7 +178,7 @@ export default function HoverFourColumnSlider({
                       <div className="-m-1 overflow-hidden p-1">
                         <RichText
                           html={step?.description ?? ""}
-                          className="text-[16px] leading-[normal] text-white/80 md:w-[480px] md:max-w-full"
+                          className="text-[16px] leading-[normal] text-white/80 md:w-[min(480px,var(--open-w))]"
                         />
                         <Button
                           cta={step?.cta}
