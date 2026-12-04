@@ -5,6 +5,8 @@ import Services from "@/components/sections/Services";
 import CenterImageGrid from "@/components/content/CenterImageGrid";
 import HoverFourColumnSlider from "@/components/content/HoverFourColumnSlider";
 import CtaPanel from "@/components/sections/shared/CtaPanel";
+import SupportGrid from "@/components/sections/shared/SupportGrid";
+import StepScroller from "@/components/sections/shared/StepScroller";
 import Team from "@/components/sections/Team";
 import FeatureCards from "@/components/sections/shared/FeatureCards";
 import Reviews from "@/components/sections/Reviews";
@@ -54,6 +56,28 @@ export default function PhysicalSubPageSections({
           <Services content={content.services} />
         </ScrollScene>
       ),
+    });
+  }
+
+  if (content.serviceGrid) {
+    sections.push({
+      key: "serviceGrid",
+      order: content.serviceGrid.order,
+      node: (
+        <ScrollScene>
+          <div className="bg-mist">
+            <SupportGrid content={content.serviceGrid} />
+          </div>
+        </ScrollScene>
+      ),
+    });
+  }
+
+  if (content.steps) {
+    sections.push({
+      key: "steps",
+      order: content.steps.order,
+      node: <StepScroller content={content.steps} />,
     });
   }
 

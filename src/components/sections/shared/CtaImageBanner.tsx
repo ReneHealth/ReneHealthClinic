@@ -89,15 +89,15 @@ export default function CtaImageBanner({
           />
         </div>
       ) : null}
-      <div className="absolute inset-0 bg-black/15" />
+      <div className="absolute inset-0 bg-black/30" />
 
-      <div className="relative z-10 mx-auto max-w-2xl px-5 py-14 text-center text-white [text-shadow:0_1px_18px_rgba(20,41,43,0.45)] md:px-6">
+      <div className="relative z-10 mx-auto max-w-5xl px-5 py-14 text-center text-white [text-shadow:0_1px_18px_rgba(20,41,43,0.45)] md:px-6">
         <SectionHeading
           heading={heading}
           paragraph={paragraph}
           align="center"
-          headingClassName="display-serif text-[34px] leading-[1.1] sm:text-[46px] md:text-[72px] lg:text-[100px] md:leading-[1.05]"
-          paragraphClassName="max-w-[470px]"
+          headingClassName="display-serif text-[34px] leading-[1.1] sm:text-[46px] md:text-[72px] lg:text-[70px] md:leading-[1.05]"
+          paragraphClassName="max-w-[720px]"
         />
 
         {cta ? (

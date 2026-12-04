@@ -3,6 +3,7 @@ import { wpQuery } from "@/lib/graphql";
 import { toOrder } from "@/lib/sectionOrder";
 import { cta, filled, hasContent, image, sectionId, str } from "@/lib/format";
 import type { SeoType } from "@/lib/metadata";
+import type { StepScrollerSectionType } from "@/lib/insuranceSubPageData";
 
 export type ImageType = {
   src: string;
@@ -201,6 +202,8 @@ export type PhysicalSubPageContentType = {
   intro?: IntroSectionType | null;
   services?: ServicesSectionType | null;
   support?: SupportSectionType | null;
+  serviceGrid?: SupportSectionType | null;
+  steps?: StepScrollerSectionType | null;
   process?: ProcessSectionType | null;
   insurance?: InsuranceCtaType | null;
   team?: TeamSectionType | null;
@@ -325,6 +328,40 @@ export const PHYSICAL_SUB_PAGE_QUERY = `
             }
             buttonLabel
             buttonUrl
+          }
+
+          serviceGridSectionId
+
+          serviceGridOrder
+          serviceGridLabel
+          serviceGridHeading
+          serviceGridParagraph
+          serviceGridCards {
+            title
+            description
+            icon {
+              node {
+                ...Img
+              }
+            }
+            buttonLabel
+            buttonUrl
+          }
+
+          stepsSectionId
+
+          stepsOrder
+          stepsLabel
+          stepsHeading
+          stepsParagraph
+          stepsItems {
+            title
+            description
+            image {
+              node {
+                ...Img
+              }
+            }
           }
 
           processSectionId
@@ -516,6 +553,10 @@ export function formatPhysicalSubPageData(data: any): PhysicalSubPageType {
   const hasSupport =
     hasContent(p?.supportHeading) ||
     (Array.isArray(p?.supportCards) && p.supportCards.length > 0);
+  const hasServiceGrid =
+    hasContent(p?.serviceGridHeading) ||
+    (Array.isArray(p?.serviceGridCards) && p.serviceGridCards.length > 0);
+  const hasSteps = hasContent(p?.stepsHeading) || filled(p?.stepsItems);
   const hasProcess =
     hasContent(p?.processHeading) ||
     (Array.isArray(p?.processSteps) && p.processSteps.length > 0);
@@ -600,6 +641,35 @@ export function formatPhysicalSubPageData(data: any): PhysicalSubPageType {
               description: str(card?.description),
               icon: image(card?.icon),
               cta: cta(card?.buttonLabel, card?.buttonUrl),
+            })),
+          }
+        : null,
+      serviceGrid: hasServiceGrid
+        ? {
+            anchorId: sectionId(p?.serviceGridSectionId),
+            order: toOrder(p?.serviceGridOrder),
+            label: str(p?.serviceGridLabel),
+            heading: str(p?.serviceGridHeading),
+            paragraph: str(p?.serviceGridParagraph),
+            cards: (p?.serviceGridCards ?? []).map((card: any) => ({
+              title: str(card?.title),
+              description: str(card?.description),
+              icon: image(card?.icon),
+              cta: cta(card?.buttonLabel, card?.buttonUrl),
+            })),
+          }
+        : null,
+      steps: hasSteps
+        ? {
+            anchorId: sectionId(p?.stepsSectionId),
+            order: toOrder(p?.stepsOrder),
+            label: str(p?.stepsLabel),
+            heading: str(p?.stepsHeading),
+            paragraph: str(p?.stepsParagraph),
+            steps: (p?.stepsItems ?? []).map((step: any) => ({
+              title: str(step?.title),
+              description: str(step?.description),
+              image: image(step?.image),
             })),
           }
         : null,
