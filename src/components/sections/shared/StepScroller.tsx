@@ -224,19 +224,19 @@ export default function StepScroller({
         >
           <div
             ref={rowRef}
-            className="flex w-fit max-w-none items-end gap-4 px-5 md:gap-5 md:pl-[65vw] md:pr-6"
+            className="flex w-fit max-w-none items-stretch gap-4 md:items-end px-5 md:gap-5 md:pl-[65vw] md:pr-6"
           >
             {steps.map((step, i) => (
               <article
                 key={i}
-                className={`step-card flex h-[220px] w-[280px] shrink-0 snap-start flex-col rounded-2xl bg-white/8 p-6 md:w-[380px] md:p-7 ${CARD_HEIGHTS[i] ?? CARD_HEIGHTS[CARD_HEIGHTS.length - 1]}`}
+                className={`step-card flex min-h-[220px] w-[280px] shrink-0 snap-start flex-col rounded-2xl bg-white/8 p-6 md:min-h-0 md:w-[380px] md:p-7 ${CARD_HEIGHTS[i] ?? CARD_HEIGHTS[CARD_HEIGHTS.length - 1]}`}
               >
                 <h3 className="display-serif text-[20px] font-bold italic leading-[normal] text-white md:text-[25px]">
                   {step.title}
                 </h3>
                 <RichText
                   html={step.description ?? ""}
-                  className="mt-3 text-[16px] leading-[normal] text-white/50"
+                  className="mt-3 mb-5 text-[16px] leading-[normal] text-white/50"
                 />
                 {step.image?.src ? (
                   <Image
