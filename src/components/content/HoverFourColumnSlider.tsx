@@ -5,6 +5,7 @@ import Image from "next/image";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import RichText from "@/components/ui/RichText";
+import Button, { type CtaLinkType } from "@/components/ui/Button";
 import { canHover } from "@/lib/motion";
 
 export type ImageDataType = {
@@ -18,6 +19,7 @@ export type SliderStepType = {
   title?: string;
   description?: string;
   image?: ImageDataType | null;
+  cta?: CtaLinkType | null;
 };
 
 export type HoverFourColumnSliderDataType = {
@@ -86,16 +88,12 @@ export default function HoverFourColumnSlider({
               const imageAlt = step?.image?.alt ?? "";
 
               return (
-                <button
+                <div
                   key={i}
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  onClick={() => setActive(i)}
                   onFocus={() => setActive(i)}
                   onPointerEnter={() => canHover() && setActive(i)}
                   style={{ "--grow": isOpen ? OPEN_GROW : 1 } as CSSProperties}
-                  className="group relative flex min-h-[120px] cursor-pointer overflow-hidden rounded-[15px] text-left transition-[flex-grow] duration-1000 [transition-timing-function:var(--ease-out-expo)] md:min-h-0 md:basis-0 md:[flex-grow:var(--grow)]"
+                  className="group relative flex min-h-[120px] overflow-hidden rounded-[15px] text-left transition-[flex-grow] duration-1000 [transition-timing-function:var(--ease-out-expo)] md:min-h-0 md:basis-0 md:[flex-grow:var(--grow)]"
                 >
                   {imageSrc ? (
                     <Image
@@ -116,6 +114,15 @@ export default function HoverFourColumnSlider({
                     }`}
                   />
 
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    aria-label={step?.title ?? ""}
+                    onClick={() => setActive(i)}
+                    className="absolute inset-0 z-[5] cursor-pointer"
+                  />
+
                   {showStepCounter ? (
                     <div
                       aria-hidden="true"
@@ -132,7 +139,7 @@ export default function HoverFourColumnSlider({
                     </div>
                   ) : null}
 
-                  <div className="relative z-10 mt-auto flex w-full flex-col p-5 text-white md:p-6">
+                  <div className="pointer-events-none relative z-10 mt-auto flex w-full flex-col p-5 text-white md:p-6">
                     {showStepNumber ? (
                       <span
                         aria-hidden="true"
@@ -161,13 +168,21 @@ export default function HoverFourColumnSlider({
                           : "grid-rows-[0fr] opacity-0"
                       }`}
                     >
-                      <RichText
-                        html={step?.description ?? ""}
-                        className="overflow-hidden text-[16px] leading-[normal] text-white/80 md:w-[480px] md:max-w-full"
-                      />
+                      <div className="-m-1 overflow-hidden p-1">
+                        <RichText
+                          html={step?.description ?? ""}
+                          className="text-[16px] leading-[normal] text-white/80 md:w-[480px] md:max-w-full"
+                        />
+                        <Button
+                          cta={step?.cta}
+                          variant="banner"
+                          size="sm"
+                          className="pointer-events-auto mt-5"
+                        />
+                      </div>
                     </div>
                   </div>
-                </button>
+                </div>
               );
             })}
           </div>

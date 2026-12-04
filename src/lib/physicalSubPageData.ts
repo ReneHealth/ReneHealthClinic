@@ -83,6 +83,7 @@ export type ProcessStepType = {
   title?: string;
   description?: string;
   image?: ImageType;
+  cta?: CtaType;
 };
 
 export type ProcessSectionType = {
@@ -380,6 +381,8 @@ export const PHYSICAL_SUB_PAGE_QUERY = `
                 ...Img
               }
             }
+            buttonLabel
+            buttonUrl
           }
 
           insuranceSectionId
@@ -686,6 +689,7 @@ export function formatPhysicalSubPageData(data: any): PhysicalSubPageType {
               title: str(step?.title),
               description: str(step?.description),
               image: image(step?.image),
+              cta: cta(step?.buttonLabel || "read more...", step?.buttonUrl),
             })),
           }
         : null,
