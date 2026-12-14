@@ -71,6 +71,14 @@ export function bookNowCta(url?: string | null): CtaLink | undefined {
   return cta("Book Now", url);
 }
 
+export function enquiryCta(name?: string | null): CtaLink | undefined {
+  if (!hasContent(name)) return undefined;
+  return {
+    label: "Send an Enquiry",
+    href: `/contact-us?practitioner=${encodeURIComponent(str(name))}#enquiry`,
+  };
+}
+
 export function image(
   field?: WpImageField | WpImageNode | null,
 ): MediaImage | undefined {

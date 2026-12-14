@@ -7,6 +7,8 @@ import { AnimatePresence, motion, type Variants } from "framer-motion";
 import type { TeamMemberType } from "@/lib/teamContent";
 import RichText from "@/components/ui/RichText";
 import { getLenis } from "@/lib/lenis";
+import { enquiryCta } from "@/lib/format";
+import Button from "@/components/ui/Button";
 
 interface TeamPopupProps {
   member: TeamMemberType | null;
@@ -135,7 +137,7 @@ export default function TeamPopup({ member, onClose }: TeamPopupProps) {
               </motion.button>
             </div>
 
-            <div className="grid grid-rows-[auto_auto] lg:min-h-0 lg:grid-cols-[360px_minmax(0,1fr)] lg:grid-rows-1 lg:overflow-hidden">
+            <div className="grid grid-rows-[auto_auto] lg:min-h-0 lg:grid-cols-[400px_minmax(0,1fr)] lg:grid-rows-1 lg:overflow-hidden">
               <aside className="brand-scrollbar relative bg-foam p-8 text-center lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain">
                 {member.popup.image.src ? (
                   <motion.div
@@ -163,17 +165,26 @@ export default function TeamPopup({ member, onClose }: TeamPopupProps) {
                 >
                   {member.popup.designation}
                 </motion.p>
-                {member.popup.buttonLabel && (
-                  <motion.div variants={itemVariants}>
+                <motion.div
+                  variants={itemVariants}
+                  className="mt-8 flex flex-wrap justify-center gap-2"
+                >
+                  {member.popup.buttonLabel && (
                     <Link
                       href={member.popup.buttonUrl ?? "#"}
                       target="_blank"
-                      className="transition-all btn-3d mt-8 inline-flex rounded-full bg-aqua px-7 py-3 transition-transform duration-300 hover:scale-105"
+                      className="transition-all btn-3d inline-flex rounded-full bg-aqua px-5 py-3 text-sm transition-transform duration-300 hover:scale-105"
                     >
                       {member.popup.buttonLabel}
                     </Link>
-                  </motion.div>
-                )}
+                  )}
+                  <Button
+                    cta={enquiryCta(member.name)}
+                    variant="ink"
+                    size="sm"
+                    className="px-5 py-3 whitespace-nowrap"
+                  />
+                </motion.div>
               </aside>
               <motion.div
                 variants={itemVariants}

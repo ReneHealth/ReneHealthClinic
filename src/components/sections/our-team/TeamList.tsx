@@ -3,7 +3,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import type { TeamMemberType, TeamSectionType } from "@/lib/teamContent";
 import Button, { FOCUS_RING } from "@/components/ui/Button";
-import { bookNowCta } from "@/lib/format";
+import { bookNowCta, enquiryCta } from "@/lib/format";
 import Reveal from "@/components/ui/Reveal";
 import RichText from "@/components/ui/RichText";
 import SplitReveal from "@/components/ui/SplitReveal";
@@ -49,7 +49,7 @@ export default function TeamList({ content, onSelectMember }: TeamProps) {
                 return (
                   <motion.div
                     key={member.id}
-                    className="h-full"
+                    className="flex w-full sm:w-auto"
                     initial={{
                       opacity: 0,
                       y: 40,
@@ -110,20 +110,26 @@ export default function TeamList({ content, onSelectMember }: TeamProps) {
                         html={member.description}
                         className="mt-4 text-[16px] leading-[normal] [display:-webkit-box] [-webkit-line-clamp:3] [-webkit-box-orient:vertical] overflow-hidden"
                       />
-                      {booking ? (
-                        <div
-                          className="mt-auto pt-5 w-full"
-                          onClick={(e) => e.stopPropagation()}
-                          onKeyDown={(e) => e.stopPropagation()}
-                        >
+                      <div
+                        className="mt-auto flex w-full flex-col gap-2 pt-5 md:flex-row"
+                        onClick={(e) => e.stopPropagation()}
+                        onKeyDown={(e) => e.stopPropagation()}
+                      >
+                        {booking ? (
                           <Button
                             cta={booking}
                             variant="solid"
-                            className="w-full"
+                            className="w-full whitespace-nowrap md:flex-1 md:px-3"
                             size="sm"
                           />
-                        </div>
-                      ) : null}
+                        ) : null}
+                        <Button
+                          cta={enquiryCta(member.name)}
+                          variant="ink"
+                          className="w-full whitespace-nowrap md:flex-1 md:px-3"
+                          size="sm"
+                        />
+                      </div>
                     </TiltCard>
                   </motion.div>
                 );

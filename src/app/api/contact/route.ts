@@ -12,6 +12,7 @@ export async function POST(request: Request) {
       email,
       phone,
       service,
+      practitioner,
       dateTime,
       message,
     } = body;
@@ -48,7 +49,10 @@ export async function POST(request: Request) {
     formData.append("phone", phone || "");
     formData.append("service", service || "");
     formData.append("dateTime", dateTime || "");
-    formData.append("message", message);
+    formData.append(
+      "message",
+      practitioner ? `Practitioner: ${practitioner}\n\n${message}` : message,
+    );
 
     const cf7Url =
       `${WORDPRESS_URL}/wp-json/contact-form-7/v1/contact-forms/` +

@@ -6,7 +6,7 @@ import Reveal from "@/components/ui/Reveal";
 import RichText from "@/components/ui/RichText";
 import SplitReveal from "@/components/ui/SplitReveal";
 import { SERVICE_OPTIONS } from "@/lib/contact-form";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { trackLeadConversion } from "@/lib/google-ads";
 const fieldClass =
   "mt-2 w-full rounded-full bg-[#fff] px-6 py-3.5 text-[15px] text-ink placeholder:text-slate-body/60 outline-none ring-1 ring-transparent transition focus:ring-aqua";
@@ -19,14 +19,36 @@ const selectChevronStyle = {
   backgroundPosition: "right 1.5rem center",
 };
 
+export type Practitioner = { name: string; service: string };
+
 export default function ContactDetails({
   content,
   settings,
+  practitioners,
 }: {
   content: ContactInfoSection;
   settings: SiteSettings;
+  practitioners: Practitioner[];
 }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [practitioner, setPractitioner] = useState("");
+  const [service, setService] = useState("");
+
+  const selectPractitioner = (name: string) => {
+    setPractitioner(name);
+    const match = practitioners.find((p) => p.name === name);
+    if (match?.service) setService(match.service);
+  };
+
+  useEffect(() => {
+    const name = new URLSearchParams(window.location.search).get(
+      "practitioner",
+    );
+    const match = practitioners.find((p) => p.name === name);
+    if (!match) return;
+    setPractitioner(match.name);
+    if (match.service) setService(match.service);
+  }, [practitioners]);
 
   const [status, setStatus] = useState<{
     type: "success" | "error";
@@ -47,6 +69,7 @@ export default function ContactDetails({
       email: formData.get("email")?.toString().trim() || "",
       phone: formData.get("phone")?.toString().trim() || "",
       service: formData.get("service")?.toString().trim() || "",
+      practitioner: formData.get("practitioner")?.toString().trim() || "",
       dateTime: formData.get("dateTime")?.toString().trim() || "",
       message: formData.get("message")?.toString().trim() || "",
     };
@@ -76,6 +99,8 @@ trackLeadConversion();
       });
 
       form.reset();
+      setPractitioner("");
+      setService("");
     } catch (error) {
       console.error("Appointment form error:", error);
 
@@ -195,7 +220,7 @@ trackLeadConversion();
             delay={0.15}
             className="rounded-2xl border border-aqua/20 bg-foam p-6 md:p-10"
           >
-            <form onSubmit={handleSubmit}>
+            <form id="enquiry" onSubmit={handleSubmit} className="scroll-mt-24">
               <label className="block">
                 <span className="text-[16px] font-bold">Your Name</span>
 
@@ -239,13 +264,37 @@ trackLeadConversion();
                 </label>
               </div>
 
-              <div className="mt-8 grid gap-8">
-                <label className="block">
+              <div className="mt-8 grid gap-8 sm:grid-cols-2">
+                {practitioners.length ? (
+                  <label className="block">
+                    <span className="text-[16px] font-bold">Practitioner</span>
+
+                    <select
+                      name="practitioner"
+                      value={practitioner}
+                      onChange={(e) => selectPractitioner(e.target.value)}
+                      className={selectClass}
+                      style={selectChevronStyle}
+                      disabled={isSubmitting}
+                    >
+                      <option value="">No preference</option>
+
+                      {practitioners.map((p) => (
+                        <option key={p.name} value={p.name}>
+                          {p.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                ) : null}
+
+                <label className={practitioners.length ? "block" : "block sm:col-span-2"}>
                   <span className="text-[16px] font-bold">Service Type</span>
 
                   <select
                     name="service"
-                    defaultValue=""
+                    value={service}
+                    onChange={(e) => setService(e.target.value)}
                     className={selectClass}
                     style={selectChevronStyle}
                     disabled={isSubmitting}

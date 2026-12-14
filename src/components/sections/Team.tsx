@@ -11,7 +11,7 @@ import TiltCard from "@/components/ui/TiltCard";
 import TickRing from "@/components/ui/TickRing";
 import TeamPopup from "@/components/sections/TeamPopup";
 import { useRailScrollChain } from "@/lib/useRailScrollChain";
-import { bookNowCta } from "@/lib/format";
+import { bookNowCta, enquiryCta } from "@/lib/format";
 
 export type ImageDataType = {
   src?: string;
@@ -164,7 +164,7 @@ export function CategoryTabs({
 
   if (!scrolls) {
     return (
-      <div className="flex flex-wrap gap-3">
+      <div className="no-scrollbar flex gap-3 overflow-x-auto py-1 md:flex-wrap md:overflow-visible">
         {categories.map((t) => renderButton(t))}
       </div>
     );
@@ -374,6 +374,7 @@ export default function Team({
                 const memberImageSrc = member?.image?.src ?? "";
                 const memberImageAlt = member?.image?.alt || memberName;
                 const booking = bookNowCta(member?.popup?.buttonUrl);
+                const enquiry = enquiryCta(memberName);
 
                 return (
                   <motion.div
@@ -390,10 +391,10 @@ export default function Team({
                     }}
                     className={
                       scroll
-                        ? "flex h-full w-[280px] shrink-0 sm:w-[340px]"
+                        ? "flex w-[280px] shrink-0 sm:w-[340px]"
                         : centered
-                          ? "flex h-full w-full sm:w-[345px]"
-                          : "h-full"
+                          ? "flex w-full sm:w-[345px]"
+                          : "flex"
                     }
                     style={scroll || centered ? { display: "flex" } : undefined}
                   >
@@ -449,18 +450,28 @@ export default function Team({
                         html={memberBio}
                         className="mt-4 text-[16px] leading-[normal] [display:-webkit-box] [-webkit-line-clamp:3] [-webkit-box-orient:vertical] overflow-hidden"
                       />
-                      {booking ? (
+                      {booking || enquiry ? (
                         <div
-                          className="mt-auto pt-5"
+                          className="mt-auto flex flex-col gap-2 pt-5 md:flex-row"
                           onClick={(e) => e.stopPropagation()}
                           onKeyDown={(e) => e.stopPropagation()}
                         >
-                          <Button
-                            cta={booking}
-                            variant="solid"
-                            className="w-full"
-                            size="sm"
-                          />
+                          {booking ? (
+                            <Button
+                              cta={booking}
+                              variant="solid"
+                              className="w-full whitespace-nowrap md:flex-1 md:px-3"
+                              size="sm"
+                            />
+                          ) : null}
+                          {enquiry ? (
+                            <Button
+                              cta={enquiry}
+                              variant="ink"
+                              className="w-full whitespace-nowrap md:flex-1 md:px-3"
+                              size="sm"
+                            />
+                          ) : null}
                         </div>
                       ) : null}
                     </TiltCard>
