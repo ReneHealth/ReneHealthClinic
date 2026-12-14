@@ -8,6 +8,7 @@ import RichText from "@/components/ui/RichText";
 import SplitReveal from "@/components/ui/SplitReveal";
 import Parallax from "@/components/ui/Parallax";
 import { SERVICE_OPTIONS } from "@/lib/contact-form";
+import type { Practitioner } from "@/components/sections/contact-us/ContactDetails";
 import { trackLeadConversion } from "@/lib/google-ads";
 
 const selectChevronStyle = {
@@ -17,8 +18,22 @@ const selectChevronStyle = {
   backgroundRepeat: "no-repeat",
 };
 
-export default function Contact({ content }: { content: ContactSection }) {
+export default function Contact({
+  content,
+  practitioners,
+}: {
+  content: ContactSection;
+  practitioners: Practitioner[];
+}) {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [practitioner, setPractitioner] = useState("");
+  const [service, setService] = useState("");
+
+  const selectPractitioner = (name: string) => {
+    setPractitioner(name);
+    const match = practitioners.find((p) => p.name === name);
+    if (match) setService(match.service);
+  };
 
   const [status, setStatus] = useState<{
     type: "success" | "error";
@@ -39,6 +54,7 @@ export default function Contact({ content }: { content: ContactSection }) {
       email: formData.get("email")?.toString().trim() || "",
       phone: formData.get("phone")?.toString().trim() || "",
       service: formData.get("service")?.toString().trim() || "",
+      practitioner: formData.get("practitioner")?.toString().trim() || "",
       dateTime: formData.get("dateTime")?.toString().trim() || "",
       message: formData.get("message")?.toString().trim() || "",
     };
@@ -66,6 +82,8 @@ export default function Contact({ content }: { content: ContactSection }) {
       });
 
       form.reset();
+      setPractitioner("");
+      setService("");
     } catch (error) {
       console.error("Contact form error:", error);
 
@@ -163,12 +181,40 @@ export default function Contact({ content }: { content: ContactSection }) {
               />
             </label>
 
-            <label className="block sm:col-[1_/_span_2]">
+            {practitioners.length ? (
+              <label className="block">
+                <span className="text-[16px] font-bold">Practitioner</span>
+
+                <select
+                  name="practitioner"
+                  value={practitioner}
+                  onChange={(e) => selectPractitioner(e.target.value)}
+                  className="input-line mt-2 appearance-none"
+                  style={selectChevronStyle}
+                  disabled={isSubmitting}
+                >
+                  <option value="">No preference</option>
+
+                  {practitioners.map((p) => (
+                    <option key={p.name} value={p.name}>
+                      {p.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : null}
+
+            <label
+              className={
+                practitioners.length ? "block" : "block sm:col-[1_/_span_2]"
+              }
+            >
               <span className="text-[16px] font-bold">Service Type</span>
 
               <select
                 name="service"
-                defaultValue=""
+                value={service}
+                onChange={(e) => setService(e.target.value)}
                 className="input-line mt-2 appearance-none"
                 style={selectChevronStyle}
                 disabled={isSubmitting}

@@ -8,7 +8,7 @@ import Faq from "@/components/sections/Faq";
 import CtaImageBanner from "@/components/sections/shared/CtaImageBanner";
 import ScrollScene from "@/components/ui/ScrollScene";
 import { getContactUsContent, getOurTeamContent } from "@/lib/wp";
-import { SERVICE_OPTIONS } from "@/lib/contact-form";
+import { toPractitioners } from "@/lib/contact-form";
 
 const FALLBACK: Metadata = {
   title: "Contact Us | Rene Health Clinic",
@@ -26,17 +26,7 @@ export default async function ContactUsPage() {
   const [{ page: content, settings, seo }, { page: team }] = await Promise.all(
     [getContactUsContent(), getOurTeamContent()],
   );
-  const practitioners = (team.team?.categories ?? []).flatMap((category) =>
-    category.members.map((member) => ({
-      name: member.name,
-      service:
-        SERVICE_OPTIONS.find((option) =>
-          category.label
-            .toLowerCase()
-            .includes(option.split(" ")[0].toLowerCase()),
-        ) ?? "Physical Health",
-    })),
-  );
+  const practitioners = toPractitioners(team.team?.categories ?? []);
 
   return (
     <>

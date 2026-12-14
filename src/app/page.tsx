@@ -11,7 +11,8 @@ import Contact from "@/components/sections/Contact";
 import ScrollScene from "@/components/ui/ScrollScene";
 import JsonLd from "@/components/seo/JsonLd";
 import { MetaData } from "@/lib/metadata";
-import { getSiteContent } from "@/lib/wp";
+import { getOurTeamContent, getSiteContent } from "@/lib/wp";
+import { toPractitioners } from "@/lib/contact-form";
 import type { Metadata } from "next";
 
 const FALLBACK: Metadata = {
@@ -27,7 +28,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const { home, seo } = await getSiteContent();
+  const [{ home, seo }, { page: team }] = await Promise.all([
+    getSiteContent(),
+    getOurTeamContent(),
+  ]);
 
   return (
     <>
@@ -72,7 +76,10 @@ export default async function HomePage() {
             <Reviews content={home.reviews} />
           </ScrollScene>
         ) : null}
-        {home.contact ? <Contact content={home.contact} /> : null}
+        {home.contact ? <Contact
+            content={home.contact}
+            practitioners={toPractitioners(team.team?.categories ?? [])}
+          /> : null}
       </main>
     </>
   );
